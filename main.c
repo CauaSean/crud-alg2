@@ -2,6 +2,11 @@
 #include <stdlib.h>
 #include <string.h>
 
+<<<<<<< HEAD
+=======
+// Funções de manipulação de dados
+
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
 typedef struct{
     char CPF[15], Tipo, Nome[50], Email[50], Tel[15];
 }Pessoa;
@@ -18,21 +23,66 @@ typedef struct{
     char CPFC[15], Data[11];
 }Vendas;
 
+<<<<<<< HEAD
 void *crescerVetor(void *vetor, int *capacidade, size_t tamElem);
 void *encolherVetor(void *vetor, int qntd, int *capacidade, size_t tamElem);
 
 void menuPessoa(Pessoa **pessoas, int *qntdPessoas, int *capPessoas, Vendas *vendas, int qntdVendas);
 void menuVelas(Velas **velas, int *qntdVelas, int *capVelas, Vendas *vendas, int qntdVendas);
 void menuVendas(Vendas **vendas, int *qntdVendas, int *capVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas);
+=======
+
+// Funções de manipulação de arquivos
+
+void salvarPessoas(Pessoa *pessoas, int qntd)
+{
+    FILE *arquivo = fopen("pessoas.txt", "w");
+
+    if(arquivo == NULL){
+        printf("Erro ao abrir arquivo!\n");
+        return;
+    }
+
+    for(int i = 0; i < qntd; i++){
+
+        fputs(pessoas[i].CPF, arquivo);
+        fputc('\n', arquivo);
+
+        fputc(pessoas[i].Tipo, arquivo);
+        fputc('\n', arquivo);
+
+        fputs(pessoas[i].Nome, arquivo);
+        fputc('\n', arquivo);
+
+        fputs(pessoas[i].Email, arquivo);
+        fputc('\n', arquivo);
+
+        fputs(pessoas[i].Tel, arquivo);
+        fputc('\n', arquivo);
+    }
+
+    fclose(arquivo);
+}
+void menuPessoa(Pessoa *pessoas, int *qntdPessoas, Vendas *vendas, int qntdVendas);
+void menuVelas(Velas *velas, int *qntdVelas, Vendas *vendas, int qntdVendas);
+void menuVendas(Vendas *vendas, int *qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas);
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
 void listarPessoas(Pessoa p[], int qntd);
 void listarVelas(Velas p[], int qntd);
 void menuConsultaVendas(Vendas *vendas, int qntdVendas);
 void menuRelatorios(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas);
 
+<<<<<<< HEAD
 void cadastrarVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas);
 void alterarVenda(Vendas *vendas, int qntdVendas, Velas *velas, int qntdVelas);
 void consultarVenda(Vendas *vendas, int qntdVendas);
 void removerVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas);
+=======
+void cadastrarVenda(Vendas *vendas, int *qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas);
+void alterarVenda(Vendas *vendas, int qntdVendas, Velas *velas, int qntdVelas);
+void consultarVenda(Vendas *vendas, int qntdVendas);
+void removerVenda(Vendas *vendas, int *qntdVendas);
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
 
 void consultarVendasPorData(Vendas *vendas, int qntdVendas);
 void consultarVendasPorCPF(Vendas *vendas, int qntdVendas);
@@ -46,6 +96,7 @@ int proximoIDVenda(Vendas *vendas, int qntdVendas);
 int dataParaInt(char data[]);
 void mostrarVenda(Vendas v);
 
+<<<<<<< HEAD
 void cadastrarPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas);
 void alterarPessoa(Pessoa *pessoas, int qntdPessoas);
 void consultarPessoa(Pessoa *pessoas, int qntdPessoas);
@@ -73,6 +124,30 @@ int main(){
         return 1;
     }
 
+=======
+// CRUD de dados 
+void cadastrarPessoa(Pessoa *pessoas, int *qntdPessoas);
+void alterarPessoa(Pessoa *pessoas, int qntdPessoas);
+void consultarPessoa(Pessoa *pessoas, int qntdPessoas);
+void removerPessoa(Pessoa *pessoas, int *qntdPessoas, Vendas *vendas, int qntdVendas);
+
+// Manipulação de arquivos
+void salvarPessoas(Pessoa *pessoas, int qntd);
+void carregarPessoas(Pessoa *pessoas, int *qntd);
+
+void cadastrarVela(Velas *velas, int *qntdVelas);
+void alterarVela(Velas *velas, int qntdVelas);
+void consultarVela(Velas *velas, int qntdVelas);
+void removerVela(Velas *velas, int *qntdVelas, Vendas *vendas, int qntdVendas);
+
+int main(){
+    Pessoa pessoas[5];
+    Velas velas[5];
+    Vendas vendas[5];
+
+    int qntdPessoas = 0, qntdVelas = 0, qntdVendas = 0;
+    int opcao;
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
     do{
         printf("========================================\n");
         printf("      SISTEMA DE VENDAS DE VELAS\n");
@@ -90,6 +165,7 @@ int main(){
 
         switch (opcao){
         case 1:
+<<<<<<< HEAD
             menuPessoa(&pessoas, &qntdPessoas, &capPessoas, vendas, qntdVendas);
             break;
         case 2:
@@ -97,6 +173,15 @@ int main(){
             break;
         case 3:
             menuVendas(&vendas, &qntdVendas, &capVendas, pessoas, qntdPessoas, velas, qntdVelas);
+=======
+            menuPessoa(pessoas, &qntdPessoas, vendas, qntdVendas);
+            break;
+        case 2:
+            menuVelas(velas, &qntdVelas, vendas, qntdVendas);
+            break;
+        case 3:
+            menuVendas(vendas, &qntdVendas, pessoas, qntdPessoas, velas, qntdVelas);
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
             break;
         case 4:
             listarPessoas(pessoas, qntdPessoas);
@@ -119,6 +204,7 @@ int main(){
         }
     }while(opcao != 8);
 
+<<<<<<< HEAD
     free(pessoas);
     free(velas);
     free(vendas);
@@ -153,6 +239,12 @@ void *encolherVetor(void *vetor, int qntd, int *capacidade, size_t tamElem)
 }
 
 void menuPessoa(Pessoa **pessoas, int *qntdPessoas, int *capPessoas, Vendas *vendas, int qntdVendas)
+=======
+    return 0;
+}
+
+void menuPessoa(Pessoa *pessoas, int *qntdPessoas, Vendas *vendas, int qntdVendas)
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
 {
     int opcao;
 
@@ -172,6 +264,7 @@ void menuPessoa(Pessoa **pessoas, int *qntdPessoas, int *capPessoas, Vendas *ven
         switch(opcao)
         {
             case 1:
+<<<<<<< HEAD
                 cadastrarPessoa(pessoas, qntdPessoas, capPessoas);
                 break;
             case 2:
@@ -182,6 +275,18 @@ void menuPessoa(Pessoa **pessoas, int *qntdPessoas, int *capPessoas, Vendas *ven
                 break;
             case 4:
                 removerPessoa(pessoas, qntdPessoas, capPessoas, vendas, qntdVendas);
+=======
+                cadastrarPessoa(pessoas, qntdPessoas);
+                break;
+            case 2:
+                alterarPessoa(pessoas, *qntdPessoas);
+                break;
+            case 3:
+                consultarPessoa(pessoas, *qntdPessoas);
+                break;
+            case 4:
+                removerPessoa(pessoas, qntdPessoas, vendas, qntdVendas);
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
                 break;
             case 5:
                 printf("\nVoltando...\n");
@@ -194,7 +299,11 @@ void menuPessoa(Pessoa **pessoas, int *qntdPessoas, int *capPessoas, Vendas *ven
     } while(opcao != 5);
 }
 
+<<<<<<< HEAD
 void menuVelas(Velas **velas, int *qntdVelas, int *capVelas, Vendas *vendas, int qntdVendas)
+=======
+void menuVelas(Velas *velas, int *qntdVelas, Vendas *vendas, int qntdVendas)
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
 {
     int opcao;
 
@@ -214,6 +323,7 @@ void menuVelas(Velas **velas, int *qntdVelas, int *capVelas, Vendas *vendas, int
         switch(opcao)
         {
             case 1:
+<<<<<<< HEAD
                 cadastrarVela(velas, qntdVelas, capVelas);
                 break;
             case 2:
@@ -224,6 +334,18 @@ void menuVelas(Velas **velas, int *qntdVelas, int *capVelas, Vendas *vendas, int
                 break;
             case 4:
                 removerVela(velas, qntdVelas, capVelas, vendas, qntdVendas);
+=======
+                cadastrarVela(velas, qntdVelas);
+                break;
+            case 2:
+                alterarVela(velas, *qntdVelas);
+                break;
+            case 3:
+                consultarVela(velas, *qntdVelas);
+                break;
+            case 4:
+                removerVela(velas, qntdVelas, vendas, qntdVendas);
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
                 break;
             case 5:
                 printf("\nVoltando...\n");
@@ -235,7 +357,11 @@ void menuVelas(Velas **velas, int *qntdVelas, int *capVelas, Vendas *vendas, int
 
     } while(opcao != 5);
 }
+<<<<<<< HEAD
 void menuVendas(Vendas **vendas, int *qntdVendas, int *capVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
+=======
+void menuVendas(Vendas *vendas, int *qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
 {
     int opcao;
 
@@ -255,6 +381,7 @@ void menuVendas(Vendas **vendas, int *qntdVendas, int *capVendas, Pessoa *pessoa
         switch(opcao)
         {
             case 1:
+<<<<<<< HEAD
                 cadastrarVenda(vendas, qntdVendas, capVendas, pessoas, qntdPessoas, velas, qntdVelas);
                 break;
 
@@ -268,6 +395,21 @@ void menuVendas(Vendas **vendas, int *qntdVendas, int *capVendas, Pessoa *pessoa
 
             case 4:
                 removerVenda(vendas, qntdVendas, capVendas);
+=======
+                cadastrarVenda(vendas, qntdVendas, pessoas, qntdPessoas, velas, qntdVelas);
+                break;
+
+            case 2:
+                alterarVenda(vendas, *qntdVendas, velas, qntdVelas);
+                break;
+
+            case 3:
+                consultarVenda(vendas, *qntdVendas);
+                break;
+
+            case 4:
+                removerVenda(vendas, qntdVendas);
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
                 break;
 
             case 5:
@@ -397,9 +539,18 @@ void menuRelatorios(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPes
     } while(opcao != 4);
 }
 
+<<<<<<< HEAD
 void cadastrarPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas)
 {
     Pessoa *pessoas = *ptrPessoas;
+=======
+void cadastrarPessoa(Pessoa *pessoas, int *qntdPessoas)
+{
+    if(*qntdPessoas >= 5){
+        printf("Limite de pessoas atingido!\n");
+        return;
+    }
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
     int pos = *qntdPessoas;
     char cpf[15];
 
@@ -418,6 +569,7 @@ void cadastrarPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas)
         }
     }
 
+<<<<<<< HEAD
     if(*qntdPessoas == *capPessoas){
         Pessoa *novo = (Pessoa *) crescerVetor(pessoas, capPessoas, sizeof(Pessoa));
         if(novo == NULL){
@@ -428,6 +580,8 @@ void cadastrarPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas)
         printf("(memoria ampliada: agora cabem %d pessoas)\n", *capPessoas);
     }
 
+=======
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
     strcpy(pessoas[pos].CPF, cpf);
 
     printf("Digite o tipo da pessoa (C - Cliente, V - Vendedor):");
@@ -535,11 +689,17 @@ void consultarPessoa(Pessoa *pessoas, int qntdPessoas)
     printf("Pessoa nao encontrada!\n");
 }
 
+<<<<<<< HEAD
 void removerPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas, Vendas *vendas, int qntdVendas)
 {
     Pessoa *pessoas = *ptrPessoas;
     char cpf[15];
     int pos = -1;  
+=======
+void removerPessoa(Pessoa *pessoas, int *qntdPessoas, Vendas *vendas, int qntdVendas)
+{
+    char cpf[15], pos = -1;
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
 
     if(*qntdPessoas == 0){
         printf("Nenhuma pessoa cadastrada!\n");
@@ -573,6 +733,7 @@ void removerPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas, Venda
     }
 
     (*qntdPessoas)--;
+<<<<<<< HEAD
 
 
     *ptrPessoas = (Pessoa *) encolherVetor(pessoas, *qntdPessoas, capPessoas, sizeof(Pessoa));
@@ -583,6 +744,17 @@ void removerPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas, Venda
 void cadastrarVela(Velas **ptrVelas, int *qntdVelas, int *capVelas)
 {
     Velas *velas = *ptrVelas;
+=======
+    printf("Pessoa removida com sucesso!\n");
+}
+
+void cadastrarVela(Velas *velas, int *qntdVelas)
+{
+    if(*qntdVelas >= 5){
+        printf("Limite de velas atingido!\n");
+        return;
+    }
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
     int pos = *qntdVelas, id;
 
     printf("Digite o ID da vela: ");
@@ -600,6 +772,7 @@ void cadastrarVela(Velas **ptrVelas, int *qntdVelas, int *capVelas)
             return;
         }
     }
+<<<<<<< HEAD
 
     if(*qntdVelas == *capVelas){
         Velas *novo = (Velas *) crescerVetor(velas, capVelas, sizeof(Velas));
@@ -611,6 +784,8 @@ void cadastrarVela(Velas **ptrVelas, int *qntdVelas, int *capVelas)
         printf("(memoria ampliada: agora cabem %d velas)\n", *capVelas);
     }
 
+=======
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
     velas[pos].IDVela = id;
 
     printf("Digite o tipo de cera (P - Parafina, S - Soja, A - Abelha): ");
@@ -720,9 +895,14 @@ void consultarVela(Velas *velas, int qntdVelas)
     printf("Vela nao encontrada!\n");
 }
 
+<<<<<<< HEAD
 void removerVela(Velas **ptrVelas, int *qntdVelas, int *capVelas, Vendas *vendas, int qntdVendas)
 {
     Velas *velas = *ptrVelas;
+=======
+void removerVela(Velas *velas, int *qntdVelas, Vendas *vendas, int qntdVendas)
+{
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
     int id, pos = -1;
 
     if(*qntdVelas == 0){
@@ -758,9 +938,12 @@ void removerVela(Velas **ptrVelas, int *qntdVelas, int *capVelas, Vendas *vendas
         velas[i] = velas[i + 1];
     }
     (*qntdVelas)--;
+<<<<<<< HEAD
 
     *ptrVelas = (Velas *) encolherVetor(velas, *qntdVelas, capVelas, sizeof(Velas));
 
+=======
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
     printf("Vela removida com sucesso!\n");
 }
 
@@ -796,11 +979,23 @@ void mostrarVenda(Vendas v)
     printf("Valor Total: R$ %.2f\n", v.ValorT);
 }
 
+<<<<<<< HEAD
 void cadastrarVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
 {
     Vendas *vendas = *ptrVendas;
     Vendas v;
     int posCliente = -1, posVela = -1;
+=======
+void cadastrarVenda(Vendas *vendas, int *qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
+{
+    if(*qntdVendas >= 5){
+        printf("Limite de vendas atingido!\n");
+        return;
+    }
+
+    Vendas v;
+    int posVela = -1;
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
 
     printf("Digite o CPF do cliente sem tracos '-' e pontos '.' (ex: 12345678900): ");
     while(1){
@@ -811,12 +1006,20 @@ void cadastrarVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas, Pessoa 
     }
     for(int i = 0; i < qntdPessoas; i++){
         if(strcmp(pessoas[i].CPF, v.CPFC) == 0){
+<<<<<<< HEAD
             posCliente = i;
+=======
+            posVela = i;
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
             break;
         }
     }
 
+<<<<<<< HEAD
     if(posCliente == -1){
+=======
+    if(posVela == -1){
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
         printf("Cliente nao cadastrado!\n");
         return;
     }
@@ -862,6 +1065,7 @@ void cadastrarVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas, Pessoa 
     v.IDVenda = proximoIDVenda(vendas, *qntdVendas);
     v.ValorT = velas[posVela].Preco * v.QntdVendida;
 
+<<<<<<< HEAD
     if(*qntdVendas == *capVendas){
         Vendas *novo = (Vendas *) crescerVetor(vendas, capVendas, sizeof(Vendas));
         if(novo == NULL){
@@ -872,6 +1076,8 @@ void cadastrarVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas, Pessoa 
         printf("(memoria ampliada: agora cabem %d vendas)\n", *capVendas);
     }
 
+=======
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
     vendas[*qntdVendas] = v;
 
     (*qntdVendas)++;
@@ -971,9 +1177,14 @@ void consultarVenda(Vendas *vendas, int qntdVendas)
     printf("Venda nao encontrada!\n");
 }
 
+<<<<<<< HEAD
 void removerVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas)
 {
     Vendas *vendas = *ptrVendas;
+=======
+void removerVenda(Vendas *vendas, int *qntdVendas)
+{
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
     int id, pos = -1;
 
     if(*qntdVendas == 0){
@@ -1008,8 +1219,11 @@ void removerVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas)
 
     (*qntdVendas)--;
 
+<<<<<<< HEAD
     *ptrVendas = (Vendas *) encolherVetor(vendas, *qntdVendas, capVendas, sizeof(Vendas));
 
+=======
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
     printf("Venda removida com sucesso!\n");
 }
 
@@ -1220,4 +1434,8 @@ void relatorioPorTipoCera(Vendas *vendas, int qntdVendas, Velas *velas, int qntd
     else{
         printf("\nTotal vendido: R$ %.2f\n", total);
     }
+<<<<<<< HEAD
 } 
+=======
+} 
+>>>>>>> 787851253e8100dcf6d613ea057f193059fdac6d
