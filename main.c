@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+// Funções de manipulação de dados
 
 typedef struct{
     char CPF[15], Tipo, Nome[50], Email[50], Tel[15];
@@ -19,6 +20,38 @@ typedef struct{
     char CPFC[15], Data[11];
 }Vendas;
 
+
+// Funções de manipulação de arquivos
+
+void salvarPessoas(Pessoa *pessoas, int qntd)
+{
+    FILE *arquivo = fopen("pessoas.txt", "w");
+
+    if(arquivo == NULL){
+        printf("Erro ao abrir arquivo!\n");
+        return;
+    }
+
+    for(int i = 0; i < qntd; i++){
+
+        fputs(pessoas[i].CPF, arquivo);
+        fputc('\n', arquivo);
+
+        fputc(pessoas[i].Tipo, arquivo);
+        fputc('\n', arquivo);
+
+        fputs(pessoas[i].Nome, arquivo);
+        fputc('\n', arquivo);
+
+        fputs(pessoas[i].Email, arquivo);
+        fputc('\n', arquivo);
+
+        fputs(pessoas[i].Tel, arquivo);
+        fputc('\n', arquivo);
+    }
+
+    fclose(arquivo);
+}
 void menuPessoa(Pessoa *pessoas, int *qntdPessoas, Vendas *vendas, int qntdVendas);
 void menuVelas(Velas *velas, int *qntdVelas, Vendas *vendas, int qntdVendas);
 void menuVendas(Vendas *vendas, int *qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas);
@@ -44,10 +77,15 @@ int proximoIDVenda(Vendas *vendas, int qntdVendas);
 int dataParaInt(char data[]);
 void mostrarVenda(Vendas v);
 
+// CRUD de dados 
 void cadastrarPessoa(Pessoa *pessoas, int *qntdPessoas);
 void alterarPessoa(Pessoa *pessoas, int qntdPessoas);
 void consultarPessoa(Pessoa *pessoas, int qntdPessoas);
 void removerPessoa(Pessoa *pessoas, int *qntdPessoas, Vendas *vendas, int qntdVendas);
+
+// Manipulação de arquivos
+void salvarPessoas(Pessoa *pessoas, int qntd);
+void carregarPessoas(Pessoa *pessoas, int *qntd);
 
 void cadastrarVela(Velas *velas, int *qntdVelas);
 void alterarVela(Velas *velas, int qntdVelas);
