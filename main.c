@@ -5,23 +5,21 @@
 typedef struct{
     char CPF[15], Tipo, Nome[50], Email[50], Tel[15];
 }Pessoa;
-
 typedef struct{
     char TipoC, NomeV[50];
     int IDVela;
     float Preco;
 }Velas;
-
 typedef struct{
     int IDVenda, IDVela, QntdVendida;
     float ValorT;
     char CPFC[15], Data[11];
 }Vendas;
 
-void *crescerVetor(void *vetor, int *capacidade, size_t tamElem);
-void *encolherVetor(void *vetor, int qntd, int *capacidade, size_t tamElem);
-void *carregarVetor(const char *nomeArq, int *qntd, int *capacidade, size_t tamElem);
-int salvarVetor(const char *nomeArq, void *vetor, int qntd, size_t tamElem);
+void *crescerVetor(void *vetor, int *capacidade, int tamElem);
+void *encolherVetor(void *vetor, int qntd, int *capacidade, int tamElem);
+void *carregarVetor(const char *nomeArq, int *qntd, int *capacidade, int tamElem);
+int salvarVetor(const char *nomeArq, void *vetor, int qntd, int tamElem);
 
 void menuPessoa(Pessoa **pessoas, int *qntdPessoas, int *capPessoas, Vendas *vendas, int qntdVendas);
 void menuVelas(Velas **velas, int *qntdVelas, int *capVelas, Vendas *vendas, int qntdVendas);
@@ -46,6 +44,7 @@ void relatorioPorTipoCera(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int q
 
 int proximoIDVenda(Vendas *vendas, int qntdVendas);
 int dataParaInt(char data[]);
+void lerDataValida(char data[]);
 void mostrarVenda(Vendas v, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas);
 void gravarVendaRelatorio(FILE *arq, Vendas v, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas);
 int buscarPessoa(Pessoa *pessoas, int qntdPessoas, char cpf[]);
@@ -94,7 +93,7 @@ int main(){
         printf("Escolha uma opcao: ");
         scanf("%d", &opcao);
 
-        switch (opcao){
+        switch(opcao){
         case 1:
             menuPessoa(&pessoas, &qntdPessoas, &capPessoas, vendas, qntdVendas);
             break;
@@ -141,8 +140,7 @@ int main(){
     return 0;
 }
 
-void *crescerVetor(void *vetor, int *capacidade, size_t tamElem)
-{
+void *crescerVetor(void *vetor, int *capacidade, int tamElem){
     const int BLOCO = 5;
     void *novo = realloc(vetor, (*capacidade + BLOCO) * tamElem);
 
@@ -152,8 +150,7 @@ void *crescerVetor(void *vetor, int *capacidade, size_t tamElem)
     return novo;
 }
 
-void *encolherVetor(void *vetor, int qntd, int *capacidade, size_t tamElem)
-{
+void *encolherVetor(void *vetor, int qntd, int *capacidade, int tamElem){
     const int BLOCO = 5;
     if(*capacidade > BLOCO && *capacidade - qntd >= BLOCO){
         void *novo = realloc(vetor, (*capacidade - BLOCO) * tamElem);
@@ -166,12 +163,10 @@ void *encolherVetor(void *vetor, int qntd, int *capacidade, size_t tamElem)
     return vetor;
 }
 
-void *carregarVetor(const char *nomeArq, int *qntd, int *capacidade, size_t tamElem)
-{
+void *carregarVetor(const char *nomeArq, int *qntd, int *capacidade, int tamElem){
     const int BLOCO = 5;
     FILE *arq = fopen(nomeArq, "rb");
     void *vetor;
-
     *qntd = 0;
 
     if(arq != NULL){
@@ -184,7 +179,7 @@ void *carregarVetor(const char *nomeArq, int *qntd, int *capacidade, size_t tamE
     vetor = calloc(*capacidade, tamElem);
 
     if(vetor != NULL && arq != NULL){
-        if(fread(vetor, tamElem, *qntd, arq) != (size_t)*qntd){
+        if((int)fread(vetor, tamElem, *qntd, arq) != *qntd){
             printf("Aviso: %s esta corrompido, dados nao carregados.\n", nomeArq);
             *qntd = 0;
         }
@@ -196,15 +191,14 @@ void *carregarVetor(const char *nomeArq, int *qntd, int *capacidade, size_t tamE
     return vetor;
 }
 
-int salvarVetor(const char *nomeArq, void *vetor, int qntd, size_t tamElem)
-{
+int salvarVetor(const char *nomeArq, void *vetor, int qntd, int tamElem){
     FILE *arq = fopen(nomeArq, "wb");
 
     if(arq == NULL){
         return 0;
     }
 
-    if(qntd > 0 && fwrite(vetor, tamElem, qntd, arq) != (size_t)qntd){
+    if(qntd > 0 && (int)fwrite(vetor, tamElem, qntd, arq) != qntd){
         fclose(arq);
         return 0;
     }
@@ -213,8 +207,7 @@ int salvarVetor(const char *nomeArq, void *vetor, int qntd, size_t tamElem)
     return 1;
 }
 
-void menuPessoa(Pessoa **pessoas, int *qntdPessoas, int *capPessoas, Vendas *vendas, int qntdVendas)
-{
+void menuPessoa(Pessoa **pessoas, int *qntdPessoas, int *capPessoas, Vendas *vendas, int qntdVendas){
     int opcao;
 
     do
@@ -230,8 +223,7 @@ void menuPessoa(Pessoa **pessoas, int *qntdPessoas, int *capPessoas, Vendas *ven
         printf("Escolha uma opcao: ");
         scanf("%d", &opcao);
 
-        switch(opcao)
-        {
+        switch(opcao){
             case 1:
                 cadastrarPessoa(pessoas, qntdPessoas, capPessoas);
                 break;
@@ -252,15 +244,13 @@ void menuPessoa(Pessoa **pessoas, int *qntdPessoas, int *capPessoas, Vendas *ven
                 break;
         }
 
-    } while(opcao != 5);
+    }while(opcao != 5);
 }
 
-void menuVelas(Velas **velas, int *qntdVelas, int *capVelas, Vendas *vendas, int qntdVendas)
-{
+void menuVelas(Velas **velas, int *qntdVelas, int *capVelas, Vendas *vendas, int qntdVendas){
     int opcao;
 
-    do
-    {
+    do{
         printf("\n========================================\n");
         printf("          GERENCIAR VELAS\n");
         printf("========================================\n");
@@ -272,8 +262,7 @@ void menuVelas(Velas **velas, int *qntdVelas, int *capVelas, Vendas *vendas, int
         printf("Escolha uma opcao: ");
         scanf("%d", &opcao);
 
-        switch(opcao)
-        {
+        switch(opcao){
             case 1:
                 cadastrarVela(velas, qntdVelas, capVelas);
                 break;
@@ -294,14 +283,12 @@ void menuVelas(Velas **velas, int *qntdVelas, int *capVelas, Vendas *vendas, int
                 break;
         }
 
-    } while(opcao != 5);
+    }while(opcao != 5);
 }
-void menuVendas(Vendas **vendas, int *qntdVendas, int *capVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
-{
+void menuVendas(Vendas **vendas, int *qntdVendas, int *capVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     int opcao;
 
-    do
-    {
+    do{
         printf("\n========================================\n");
         printf("          GERENCIAR VENDAS\n");
         printf("========================================\n");
@@ -313,8 +300,7 @@ void menuVendas(Vendas **vendas, int *qntdVendas, int *capVendas, Pessoa *pessoa
         printf("Escolha uma opcao: ");
         scanf("%d", &opcao);
 
-        switch(opcao)
-        {
+        switch(opcao){
             case 1:
                 cadastrarVenda(vendas, qntdVendas, capVendas, pessoas, qntdPessoas, velas, qntdVelas);
                 break;
@@ -340,16 +326,14 @@ void menuVendas(Vendas **vendas, int *qntdVendas, int *capVendas, Pessoa *pessoa
                 break;
         }
 
-    } while(opcao != 5);
+    }while(opcao != 5);
 }
-void listarPessoas(Pessoa p[], int qntd)
-{
+void listarPessoas(Pessoa p[], int qntd){
     if(qntd == 0){
         printf("Nenhuma pessoa cadastrada\n");
     }
     else{
-        for(int i = 0; i < qntd; i++)
-        {
+        for(int i = 0; i < qntd; i++){
             printf("\nPessoa %d\n", i + 1);
             printf("CPF: %s\n", p[i].CPF);
             printf("Tipo: %c\n", p[i].Tipo);
@@ -359,14 +343,12 @@ void listarPessoas(Pessoa p[], int qntd)
         }
     }
 }
-void listarVelas(Velas p[], int qntd)
-{
+void listarVelas(Velas p[], int qntd){
     if(qntd == 0){
         printf("Nenhuma vela cadastrada\n");
     }
     else{
-        for(int i = 0; i < qntd; i++)
-        {
+        for(int i = 0; i < qntd; i++){
             printf("\nVela %d\n", i + 1);
             printf("Tipo de Cera: %c\n", p[i].TipoC);
             printf("Nome: %s\n", p[i].NomeV);
@@ -375,12 +357,10 @@ void listarVelas(Velas p[], int qntd)
         }
     }
 }
-void menuConsultaVendas(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
-{
+void menuConsultaVendas(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     int opcao;
 
-    do
-    {
+    do{
         printf("\n========================================\n");
         printf("          CONSULTA DE VENDAS\n");
         printf("========================================\n");
@@ -391,8 +371,7 @@ void menuConsultaVendas(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qnt
         printf("Escolha uma opcao: ");
         scanf("%d", &opcao);
 
-        switch(opcao)
-        {
+        switch(opcao){
             case 1:
                 consultarVendasPorData(vendas, qntdVendas, pessoas, qntdPessoas, velas, qntdVelas);
                 break;
@@ -414,14 +393,12 @@ void menuConsultaVendas(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qnt
                 break;
         }
 
-    } while(opcao != 4);
+    }while(opcao != 4);
 }
-void menuRelatorios(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
-{
+void menuRelatorios(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     int opcao;
 
-    do
-    {
+    do{
         printf("\n========================================\n");
         printf("              RELATORIOS\n");
         printf("========================================\n");
@@ -432,8 +409,7 @@ void menuRelatorios(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPes
         printf("Escolha uma opcao: ");
         scanf("%d", &opcao);
 
-        switch(opcao)
-        {
+        switch(opcao){
             case 1:
                 relatorioPorData(vendas, qntdVendas, pessoas, qntdPessoas, velas, qntdVelas);
                 break;
@@ -455,11 +431,10 @@ void menuRelatorios(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPes
                 break;
         }
 
-    } while(opcao != 4);
+    }while(opcao != 4);
 }
 
-void cadastrarPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas)
-{
+void cadastrarPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas){
     Pessoa *pessoas = *ptrPessoas;
     int pos = *qntdPessoas;
     char cpf[15];
@@ -517,8 +492,7 @@ void cadastrarPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas)
     printf("Pessoa cadastrada com sucesso!\n");
 }
 
-void alterarPessoa(Pessoa *pessoas, int qntdPessoas, Vendas *vendas, int qntdVendas)
-{
+void alterarPessoa(Pessoa *pessoas, int qntdPessoas, Vendas *vendas, int qntdVendas){
     char cpf[15], novoTipo;
     int pos, temVendas = 0;
 
@@ -580,8 +554,7 @@ void alterarPessoa(Pessoa *pessoas, int qntdPessoas, Vendas *vendas, int qntdVen
     printf("Pessoa alterada com sucesso!\n");
 }
 
-void consultarPessoa(Pessoa *pessoas, int qntdPessoas)
-{
+void consultarPessoa(Pessoa *pessoas, int qntdPessoas){
     char cpf[15];
 
     if(qntdPessoas == 0){
@@ -610,8 +583,7 @@ void consultarPessoa(Pessoa *pessoas, int qntdPessoas)
     printf("Pessoa nao encontrada!\n");
 }
 
-void removerPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas, Vendas *vendas, int qntdVendas)
-{
+void removerPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas, Vendas *vendas, int qntdVendas){
     Pessoa *pessoas = *ptrPessoas;
     char cpf[15];
     int pos = -1;
@@ -655,8 +627,7 @@ void removerPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas, Venda
     printf("Pessoa removida com sucesso!\n");
 }
 
-void cadastrarVela(Velas **ptrVelas, int *qntdVelas, int *capVelas)
-{
+void cadastrarVela(Velas **ptrVelas, int *qntdVelas, int *capVelas){
     Velas *velas = *ptrVelas;
     int pos = *qntdVelas, id;
 
@@ -713,8 +684,7 @@ void cadastrarVela(Velas **ptrVelas, int *qntdVelas, int *capVelas)
     printf("Vela cadastrada com sucesso!\n");
 }
 
-void alterarVela(Velas *velas, int qntdVelas)
-{
+void alterarVela(Velas *velas, int qntdVelas){
     int id;
     float novoPreco;
 
@@ -765,8 +735,7 @@ void alterarVela(Velas *velas, int qntdVelas)
     printf("Vela nao encontrada!\n");
 }
 
-void consultarVela(Velas *velas, int qntdVelas)
-{
+void consultarVela(Velas *velas, int qntdVelas){
     int id;
     if(qntdVelas == 0){
         printf("Nenhuma vela cadastrada!\n");
@@ -795,8 +764,7 @@ void consultarVela(Velas *velas, int qntdVelas)
     printf("Vela nao encontrada!\n");
 }
 
-void removerVela(Velas **ptrVelas, int *qntdVelas, int *capVelas, Vendas *vendas, int qntdVendas)
-{
+void removerVela(Velas **ptrVelas, int *qntdVelas, int *capVelas, Vendas *vendas, int qntdVendas){
     Velas *velas = *ptrVelas;
     int id, pos = -1;
 
@@ -839,8 +807,7 @@ void removerVela(Velas **ptrVelas, int *qntdVelas, int *capVelas, Vendas *vendas
     printf("Vela removida com sucesso!\n");
 }
 
-int proximoIDVenda(Vendas *vendas, int qntdVendas)
-{
+int proximoIDVenda(Vendas *vendas, int qntdVendas){
     int maior = 0;
 
     for(int i = 0; i < qntdVendas; i++){
@@ -852,17 +819,44 @@ int proximoIDVenda(Vendas *vendas, int qntdVendas)
     return maior + 1;
 }
 
-int dataParaInt(char data[])
-{
+int dataParaInt(char data[]){
     int d = 0, m = 0, a = 0;
 
     sscanf(data, "%d/%d/%d", &d, &m, &a);
 
     return a * 10000 + m * 100 + d;
 }
+void lerDataValida(char data[]) {
+    int d, m, a;
+    int valida;
+    int diasNoMes[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+    do {
+        valida = 1;
+        scanf(" %10s", data);
+        while(getchar() != '\n');
+        if(strlen(data) != 10 || data[2] != '/' || data[5] != '/'){
+            valida = 0;
+        }else if(sscanf(data, "%d/%d/%d", &d, &m, &a) != 3){
+            valida = 0;
+        }else if(a < 1900 || a > 2100 || m < 1 || m > 12 || d < 1){
+            valida = 0;
+        }else{
+            if((a % 4 == 0 && a % 100 != 0) || (a % 400 == 0)){
+                diasNoMes[2] = 29;
+            }else{
+                diasNoMes[2] = 28;
+            }
+            if(d > diasNoMes[m]){
+                valida = 0;
+            }
+        }
+        if(!valida){
+            printf("Data invalida! Digite novamente (dd/mm/aaaa): ");
+        }
+    }while(!valida);
+}
 
-int buscarPessoa(Pessoa *pessoas, int qntdPessoas, char cpf[])
-{
+int buscarPessoa(Pessoa *pessoas, int qntdPessoas, char cpf[]){
     for(int i = 0; i < qntdPessoas; i++){
         if(strcmp(pessoas[i].CPF, cpf) == 0){
             return i;
@@ -871,8 +865,7 @@ int buscarPessoa(Pessoa *pessoas, int qntdPessoas, char cpf[])
     return -1;
 }
 
-int buscarVela(Velas *velas, int qntdVelas, int id)
-{
+int buscarVela(Velas *velas, int qntdVelas, int id){
     for(int i = 0; i < qntdVelas; i++){
         if(velas[i].IDVela == id){
             return i;
@@ -881,8 +874,7 @@ int buscarVela(Velas *velas, int qntdVelas, int id)
     return -1;
 }
 
-const char *nomeCera(char tipo)
-{
+const char *nomeCera(char tipo){
     if(tipo == 'P'){
         return "Parafina";
     }
@@ -895,8 +887,7 @@ const char *nomeCera(char tipo)
     return "Desconhecida";
 }
 
-void mostrarVenda(Vendas v, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
-{
+void mostrarVenda(Vendas v, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     int posPessoa = buscarPessoa(pessoas, qntdPessoas, v.CPFC);
     int posVela = buscarVela(velas, qntdVelas, v.IDVela);
 
@@ -921,8 +912,7 @@ void mostrarVenda(Vendas v, Pessoa *pessoas, int qntdPessoas, Velas *velas, int 
     }
 }
 
-void gravarVendaRelatorio(FILE *arq, Vendas v, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
-{
+void gravarVendaRelatorio(FILE *arq, Vendas v, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     int posPessoa = buscarPessoa(pessoas, qntdPessoas, v.CPFC);
     int posVela = buscarVela(velas, qntdVelas, v.IDVela);
 
@@ -955,8 +945,7 @@ void gravarVendaRelatorio(FILE *arq, Vendas v, Pessoa *pessoas, int qntdPessoas,
     }
 }
 
-void cadastrarVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
-{
+void cadastrarVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     Vendas *vendas = *ptrVendas;
     Vendas v;
     int posCliente = -1, posVela = -1;
@@ -1017,12 +1006,7 @@ void cadastrarVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas, Pessoa 
     }
 
     printf("Digite a data (dd/mm/aaaa): ");
-    while(1){
-        scanf(" %10s", v.Data);
-        if(strlen(v.Data)!=10){
-            printf("Data invalida!\nDigite novamente: ");
-        }else break;
-    }
+    lerDataValida(v.Data);
     v.IDVenda = proximoIDVenda(vendas, *qntdVendas);
     v.ValorT = velas[posVela].Preco * v.QntdVendida;
 
@@ -1043,8 +1027,7 @@ void cadastrarVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas, Pessoa 
     printf("Venda cadastrada! ID: %d | Total: R$ %.2f\n", v.IDVenda, v.ValorT);
 }
 
-void alterarVenda(Vendas *vendas, int qntdVendas, Velas *velas, int qntdVelas)
-{
+void alterarVenda(Vendas *vendas, int qntdVendas, Velas *velas, int qntdVelas){
     int id, qntd;
     int posVenda = -1, posVela = -1;
     char novaData[11];
@@ -1075,7 +1058,6 @@ void alterarVenda(Vendas *vendas, int qntdVendas, Velas *velas, int qntdVelas)
         return;
     }
 
-    // confere a vela ANTES de pedir os dados novos, para nao alterar nada se ela nao existir
     for(int i = 0; i < qntdVelas; i++){
         if(velas[i].IDVela == vendas[posVenda].IDVela){
             posVela = i;
@@ -1097,12 +1079,7 @@ void alterarVenda(Vendas *vendas, int qntdVendas, Velas *velas, int qntdVelas)
     }
 
     printf("Digite a nova data (dd/mm/aaaa): ");
-    while(1){
-        scanf(" %10s", novaData);
-        if(strlen(novaData)!=10){
-            printf("Data invalida\nDigite novamente: ");
-        }else break;
-    }
+    lerDataValida(novaData);
 
     strcpy(vendas[posVenda].Data, novaData);
     vendas[posVenda].QntdVendida = qntd;
@@ -1111,8 +1088,7 @@ void alterarVenda(Vendas *vendas, int qntdVendas, Velas *velas, int qntdVelas)
     printf("Venda alterada! Novo total: R$ %.2f\n", vendas[posVenda].ValorT);
 }
 
-void consultarVenda(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
-{
+void consultarVenda(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     int id;
 
     if(qntdVendas == 0){
@@ -1139,8 +1115,7 @@ void consultarVenda(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPes
     printf("Venda nao encontrada!\n");
 }
 
-void removerVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas)
-{
+void removerVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas){
     Vendas *vendas = *ptrVendas;
     int id, pos = -1;
 
@@ -1181,8 +1156,7 @@ void removerVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas)
     printf("Venda removida com sucesso!\n");
 }
 
-void consultarVendasPorData(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
-{
+void consultarVendasPorData(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     char data[11];
     int achou = 0;
 
@@ -1192,12 +1166,7 @@ void consultarVendasPorData(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int
     }
 
     printf("Digite a data (dd/mm/aaaa): ");
-    while(1){
-        scanf(" %10s", data);
-        if(strlen(data)!=10){
-            printf("Data invalida\nDigite novamente: ");
-        }else break;
-    }
+    lerDataValida(data);
     for(int i = 0; i < qntdVendas; i++){
         if(strcmp(vendas[i].Data, data) == 0){
             mostrarVenda(vendas[i], pessoas, qntdPessoas, velas, qntdVelas);
@@ -1210,8 +1179,7 @@ void consultarVendasPorData(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int
     }
 }
 
-void consultarVendasPorCPF(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
-{
+void consultarVendasPorCPF(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     char cpf[15];
     int achou = 0;
 
@@ -1239,8 +1207,7 @@ void consultarVendasPorCPF(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int 
     }
 }
 
-void consultarVendasPorVela(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
-{
+void consultarVendasPorVela(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     int id, achou = 0;
 
     if(qntdVendas == 0){
@@ -1269,8 +1236,7 @@ void consultarVendasPorVela(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int
     }
 }
 
-void relatorioPorData(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
-{
+void relatorioPorData(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     char data[11];
     int achou = 0;
     float total = 0;
@@ -1282,12 +1248,7 @@ void relatorioPorData(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdP
     }
 
     printf("Digite a data inicial (dd/mm/aaaa): ");
-    while(1){
-        scanf(" %10s", data);
-        if(strlen(data)!=10){
-            printf("Data invalida!\nDigite novamente: ");
-        }else break;
-    }
+    lerDataValida(data);
 
     arq = fopen("relatorio_data.txt", "w");
     if(arq == NULL){
@@ -1320,8 +1281,7 @@ void relatorioPorData(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdP
     printf("Relatorio salvo em relatorio_data.txt (%d venda(s)).\n", achou);
 }
 
-void relatorioPorCliente(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
-{
+void relatorioPorCliente(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     char cpf[15];
     int achou = 0, pos;
     float total = 0;
@@ -1381,8 +1341,7 @@ void relatorioPorCliente(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qn
     printf("Relatorio salvo em relatorio_cliente.txt (%d compra(s)).\n", achou);
 }
 
-void relatorioPorTipoCera(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas)
-{
+void relatorioPorTipoCera(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     char tipo;
     int achou = 0, posVela;
     float total = 0;
