@@ -374,7 +374,8 @@ void menuConsultaVendas(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qnt
         printf("1 - Consultar por Data da Compra\n");
         printf("2 - Consultar por CPF do Cliente\n");
         printf("3 - Consultar por ID da Vela\n");
-        printf("4 - Voltar\n");
+        printf("4 - Consultar Todas as Vendas\n");
+        printf("5 - Voltar\n");
         printf("Escolha uma opcao: ");
         opcao = lerInt();
 
@@ -392,6 +393,16 @@ void menuConsultaVendas(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qnt
                 break;
 
             case 4:
+                if(qntdVendas == 0){
+                    printf("Nenhuma venda cadastrada!\n");
+                }else{
+                    for(int i = 0; i < qntdVendas; i++){
+                        mostrarVenda(vendas[i], pessoas, qntdPessoas, velas, qntdVelas);
+                    }
+                }
+                break;
+
+            case 5:
                 printf("\nVoltando...\n");
                 break;
 
@@ -400,7 +411,7 @@ void menuConsultaVendas(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qnt
                 break;
         }
 
-    }while(opcao != 4);
+    }while(opcao != 5);
 }
 void menuRelatorios(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas){
     int opcao;
