@@ -1,6 +1,5 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 
 typedef struct{
     char CPF[15], Tipo, Nome[50], Email[50], Tel[15];
@@ -43,6 +42,14 @@ void relatorioPorCliente(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qn
 void relatorioPorTipoCera(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas);
 
 int proximoIDVenda(Vendas *vendas, int qntdVendas);
+int lerInt(void);
+float lerFloat(void);
+void limparLinha(void);
+int meuStrlen(char s[]);
+int meuStrcmp(char a[], char b[]);
+void meuStrcpy(char destino[], char origem[]);
+int dataSoDigitos(char data[]);
+void separarData(char data[], int *d, int *m, int *a);
 int dataParaInt(char data[]);
 void lerDataValida(char data[]);
 void mostrarVenda(Vendas v, Pessoa *pessoas, int qntdPessoas, Velas *velas, int qntdVelas);
@@ -91,7 +98,7 @@ int main(){
         printf("7 - Relatorios\n");
         printf("8 - Sair\n");
         printf("Escolha uma opcao: ");
-        scanf("%d", &opcao);
+        opcao = lerInt();
 
         switch(opcao){
         case 1:
@@ -221,7 +228,7 @@ void menuPessoa(Pessoa **pessoas, int *qntdPessoas, int *capPessoas, Vendas *ven
         printf("4 - Remover pessoa\n");
         printf("5 - Voltar\n");
         printf("Escolha uma opcao: ");
-        scanf("%d", &opcao);
+        opcao = lerInt();
 
         switch(opcao){
             case 1:
@@ -260,7 +267,7 @@ void menuVelas(Velas **velas, int *qntdVelas, int *capVelas, Vendas *vendas, int
         printf("4 - Remover vela\n");
         printf("5 - Voltar\n");
         printf("Escolha uma opcao: ");
-        scanf("%d", &opcao);
+        opcao = lerInt();
 
         switch(opcao){
             case 1:
@@ -298,7 +305,7 @@ void menuVendas(Vendas **vendas, int *qntdVendas, int *capVendas, Pessoa *pessoa
         printf("4 - Remover venda\n");
         printf("5 - Voltar\n");
         printf("Escolha uma opcao: ");
-        scanf("%d", &opcao);
+        opcao = lerInt();
 
         switch(opcao){
             case 1:
@@ -369,7 +376,7 @@ void menuConsultaVendas(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qnt
         printf("3 - Consultar por ID da Vela\n");
         printf("4 - Voltar\n");
         printf("Escolha uma opcao: ");
-        scanf("%d", &opcao);
+        opcao = lerInt();
 
         switch(opcao){
             case 1:
@@ -407,7 +414,7 @@ void menuRelatorios(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPes
         printf("3 - Vendas por tipo de cera\n");
         printf("4 - Voltar\n");
         printf("Escolha uma opcao: ");
-        scanf("%d", &opcao);
+        opcao = lerInt();
 
         switch(opcao){
             case 1:
@@ -442,13 +449,13 @@ void cadastrarPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas){
     printf("Digite o CPF sem tracos '-' e pontos '.' (ex: 12345678900): ");
     while(1){
         scanf(" %14s", cpf);
-        if(strlen(cpf)!=11){
+        if(meuStrlen(cpf)!=11){
             printf("CPF invalido!\nDigite novamente: ");
         }else break;
     }
 
     for(int i = 0; i < *qntdPessoas; i++){
-        if(strcmp(pessoas[i].CPF, cpf) == 0){
+        if(meuStrcmp(pessoas[i].CPF, cpf) == 0){
             printf("CPF ja cadastrado!\n");
             return;
         }
@@ -464,7 +471,7 @@ void cadastrarPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas){
         printf("(memoria ampliada: agora cabem %d pessoas)\n", *capPessoas);
     }
 
-    strcpy(pessoas[pos].CPF, cpf);
+    meuStrcpy(pessoas[pos].CPF, cpf);
 
     printf("Digite o tipo da pessoa (C - Cliente, V - Vendedor):");
     while(1){
@@ -484,7 +491,7 @@ void cadastrarPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas){
     printf("Digite o telefone sem carateres especias e espacos (ex: 00123456789): ");
     while(1){
         scanf(" %14s", pessoas[pos].Tel);
-        if(strlen(pessoas[pos].Tel)!=11){   // antes era "<11", diferente do alterarPessoa
+        if(meuStrlen(pessoas[pos].Tel)!=11){  
             printf("Numero invalido!\nDigite novamente: ");
         }else break;
     }
@@ -504,7 +511,7 @@ void alterarPessoa(Pessoa *pessoas, int qntdPessoas, Vendas *vendas, int qntdVen
     printf("Digite o CPF da pessoa sem tracos '-' e pontos '.' (ex: 12345678900): ");
     while(1){
         scanf(" %14s", cpf);
-        if(strlen(cpf)!=11){
+        if(meuStrlen(cpf)!=11){
             printf("CPF invalido!\nDigite novamente: ");
         }else break;
     }
@@ -516,7 +523,7 @@ void alterarPessoa(Pessoa *pessoas, int qntdPessoas, Vendas *vendas, int qntdVen
     }
 
     for(int i = 0; i < qntdVendas; i++){
-        if(strcmp(vendas[i].CPFC, cpf) == 0){
+        if(meuStrcmp(vendas[i].CPFC, cpf) == 0){
             temVendas = 1;
             break;
         }
@@ -547,7 +554,7 @@ void alterarPessoa(Pessoa *pessoas, int qntdPessoas, Vendas *vendas, int qntdVen
     printf("Digite o novo telefone sem caracteres especiais e espacos (ex: 00123456789): ");
     while(1){
         scanf(" %14s", pessoas[pos].Tel);
-        if(strlen(pessoas[pos].Tel)!=11){
+        if(meuStrlen(pessoas[pos].Tel)!=11){
             printf("Telefone invalido!\nDigite novamente: ");
         }else break;
     }
@@ -564,12 +571,12 @@ void consultarPessoa(Pessoa *pessoas, int qntdPessoas){
     printf("Digite o CPF da pessoa sem tracos '-' e pontos '.' (ex: 12345678900): ");
     while(1){
         scanf(" %14s", cpf);
-        if(strlen(cpf)!=11){
+        if(meuStrlen(cpf)!=11){
             printf("CPF invalido!\nDigite novamente: ");
         }else break;
     }
     for(int i = 0; i < qntdPessoas; i++){
-        if(strcmp(pessoas[i].CPF, cpf) == 0){
+        if(meuStrcmp(pessoas[i].CPF, cpf) == 0){
 
             printf("\nCPF: %s\n", pessoas[i].CPF);
             printf("Tipo: %c\n", pessoas[i].Tipo);
@@ -595,12 +602,12 @@ void removerPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas, Venda
     printf("Digite o CPF da pessoa sem tracos '-' e pontos '.' (ex: 12345678900): ");
     while(1){
         scanf(" %14s", cpf);
-        if(strlen(cpf)!=11){
+        if(meuStrlen(cpf)!=11){
             printf("CPF invalido!\nDigite novamente: ");
         }else break;
     }
     for(int i = 0; i < *qntdPessoas; i++){
-        if(strcmp(pessoas[i].CPF, cpf) == 0){
+        if(meuStrcmp(pessoas[i].CPF, cpf) == 0){
             pos = i;
             break;
         }
@@ -610,7 +617,7 @@ void removerPessoa(Pessoa **ptrPessoas, int *qntdPessoas, int *capPessoas, Venda
         return;
     }
     for(int i = 0; i < qntdVendas; i++){
-        if(strcmp(vendas[i].CPFC, cpf) == 0){
+        if(meuStrcmp(vendas[i].CPFC, cpf) == 0){
             printf("Nao e possivel remover: pessoa possui vendas!\n");
             return;
         }
@@ -633,7 +640,7 @@ void cadastrarVela(Velas **ptrVelas, int *qntdVelas, int *capVelas){
 
     printf("Digite o ID da vela: ");
     while(1){
-        scanf("%d", &id);
+        id = lerInt();
         if(id>=0){
             break;
         }else{
@@ -674,7 +681,7 @@ void cadastrarVela(Velas **ptrVelas, int *qntdVelas, int *capVelas){
 
     printf("Digite o preco: ");
     while(1){
-        scanf("%f", &velas[pos].Preco);
+        velas[pos].Preco = lerFloat();
         if(velas[pos].Preco <= 0){
             printf("Preco invalido!\nDigite novamente: ");
         }else break;
@@ -694,7 +701,7 @@ void alterarVela(Velas *velas, int qntdVelas){
     }
     printf("Digite o ID da vela: ");
     while(1){
-        scanf("%d", &id);
+        id = lerInt();
         if(id>=0){
             break;
         }else{
@@ -706,7 +713,7 @@ void alterarVela(Velas *velas, int qntdVelas){
 
             printf("Digite o novo preco: ");
             while(1){
-                scanf("%f", &novoPreco);
+                novoPreco = lerFloat();
                 if(novoPreco <= 0){
                     printf("Preco invalido!\nDigite novamente: ");
                 }else break;
@@ -743,7 +750,7 @@ void consultarVela(Velas *velas, int qntdVelas){
     }
     printf("Digite o ID da vela: ");
     while(1){
-        scanf("%d", &id);
+        id = lerInt();
         if(id>=0){
             break;
         }else{
@@ -774,7 +781,7 @@ void removerVela(Velas **ptrVelas, int *qntdVelas, int *capVelas, Vendas *vendas
     }
     printf("Digite o ID da vela a remover: ");
     while(1){
-        scanf("%d", &id);
+        id = lerInt();
         if(id>=0){
             break;
         }else{
@@ -819,35 +826,121 @@ int proximoIDVenda(Vendas *vendas, int qntdVendas){
     return maior + 1;
 }
 
-int dataParaInt(char data[]){
-    int d = 0, m = 0, a = 0;
+void limparLinha(void){
+    int c;
 
-    sscanf(data, "%d/%d/%d", &d, &m, &a);
+    do{
+        c = getchar();
+    }while(c != '\n' && c != EOF);
+}
+
+int lerInt(void){
+    int valor;
+
+    while(scanf("%d", &valor) != 1){
+        if(feof(stdin)){
+            exit(1);
+        }
+        limparLinha();
+        printf("Valor invalido! Digite um numero inteiro: ");
+    }
+    return valor;
+}
+
+float lerFloat(void){
+    float valor;
+
+    while(scanf("%f", &valor) != 1){
+        if(feof(stdin)){
+            exit(1);
+        }
+        limparLinha();
+        printf("Valor invalido! Digite um numero: ");
+    }
+    return valor;
+}
+
+int meuStrlen(char s[]){
+    int i = 0;
+
+    while(s[i] != '\0'){
+        i++;
+    }
+    return i;
+}
+
+int meuStrcmp(char a[], char b[]){
+    int i = 0;
+
+    while(a[i] != '\0' && a[i] == b[i]){
+        i++;
+    }
+    return a[i] - b[i];
+}
+
+void meuStrcpy(char destino[], char origem[]){
+    int i = 0;
+
+    while(origem[i] != '\0'){
+        destino[i] = origem[i];
+        i++;
+    }
+    destino[i] = '\0';
+}
+
+int dataSoDigitos(char data[]){
+    int posicoes[] = {0, 1, 3, 4, 6, 7, 8, 9};
+
+    for(int i = 0; i < 8; i++){
+        if(data[posicoes[i]] < '0' || data[posicoes[i]] > '9'){
+            return 0;
+        }
+    }
+    return 1;
+}
+
+void separarData(char data[], int *d, int *m, int *a){
+    *d = (data[0] - '0') * 10 + (data[1] - '0');
+    *m = (data[3] - '0') * 10 + (data[4] - '0');
+    *a = (data[6] - '0') * 1000 + (data[7] - '0') * 100 + (data[8] - '0') * 10 + (data[9] - '0');
+}
+
+int dataParaInt(char data[]){
+    int d, m, a;
+
+    separarData(data, &d, &m, &a);
 
     return a * 10000 + m * 100 + d;
 }
 void lerDataValida(char data[]) {
-    int d, m, a;
+    int d, m, a, extra;
     int valida;
     int diasNoMes[] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
     do {
         valida = 1;
         scanf(" %10s", data);
-        while(getchar() != '\n');
-        if(strlen(data) != 10 || data[2] != '/' || data[5] != '/'){
+        extra = getchar();
+        if(extra != '\n' && extra != EOF){
+            limparLinha();
+            data[0] = '\0';
+        }
+        if(meuStrlen(data) != 10 || data[2] != '/' || data[5] != '/'){
             valida = 0;
-        }else if(sscanf(data, "%d/%d/%d", &d, &m, &a) != 3){
-            valida = 0;
-        }else if(a < 1900 || a > 2100 || m < 1 || m > 12 || d < 1){
+        }else if(!dataSoDigitos(data)){
             valida = 0;
         }else{
-            if((a % 4 == 0 && a % 100 != 0) || (a % 400 == 0)){
-                diasNoMes[2] = 29;
-            }else{
-                diasNoMes[2] = 28;
-            }
-            if(d > diasNoMes[m]){
+            separarData(data, &d, &m, &a);
+            if(a < 1900 || a > 2100 || m < 1 || m > 12 || d < 1){
                 valida = 0;
+            }else{
+                if((a % 4 == 0 && a % 100 != 0) || (a % 400 == 0)){
+                    diasNoMes[2] = 29;
+                }else{
+                    diasNoMes[2] = 28;
+                }
+                if(d > diasNoMes[m]){
+                    valida = 0;
+                }
             }
         }
         if(!valida){
@@ -858,7 +951,7 @@ void lerDataValida(char data[]) {
 
 int buscarPessoa(Pessoa *pessoas, int qntdPessoas, char cpf[]){
     for(int i = 0; i < qntdPessoas; i++){
-        if(strcmp(pessoas[i].CPF, cpf) == 0){
+        if(meuStrcmp(pessoas[i].CPF, cpf) == 0){
             return i;
         }
     }
@@ -953,12 +1046,12 @@ void cadastrarVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas, Pessoa 
     printf("Digite o CPF do cliente sem tracos '-' e pontos '.' (ex: 12345678900): ");
     while(1){
         scanf(" %14s", v.CPFC);
-        if(strlen(v.CPFC)!=11){
+        if(meuStrlen(v.CPFC)!=11){
             printf("CPF invalido\nDigite novamente: ");
         }else break;
     }
     for(int i = 0; i < qntdPessoas; i++){
-        if(strcmp(pessoas[i].CPF, v.CPFC) == 0){
+        if(meuStrcmp(pessoas[i].CPF, v.CPFC) == 0){
             posCliente = i;
             break;
         }
@@ -976,7 +1069,7 @@ void cadastrarVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas, Pessoa 
 
     printf("Digite o ID da vela: ");
     while(1){
-        scanf("%d", &v.IDVela);
+        v.IDVela = lerInt();
         if(v.IDVela>=0){
             break;
         }else{
@@ -999,7 +1092,7 @@ void cadastrarVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas, Pessoa 
 
     printf("Digite a quantidade: ");
     while(1){
-        scanf("%d", &v.QntdVendida);
+        v.QntdVendida = lerInt();
         if(v.QntdVendida<=0){
             printf("Quantidade invalida!\nDigite novamente: ");
         }else break;
@@ -1039,7 +1132,7 @@ void alterarVenda(Vendas *vendas, int qntdVendas, Velas *velas, int qntdVelas){
 
     printf("Digite o ID da venda: ");
     while(1){
-        scanf("%d", &id);
+        id = lerInt();
         if(id>=0){
             break;
         }else{
@@ -1072,7 +1165,7 @@ void alterarVenda(Vendas *vendas, int qntdVendas, Velas *velas, int qntdVelas){
 
     printf("Digite a nova quantidade: ");
     while(1){
-        scanf("%d", &qntd);
+        qntd = lerInt();
         if(qntd<=0){
             printf("Quantidade invalida!\nDigite novamente: ");
         }else break;
@@ -1081,7 +1174,7 @@ void alterarVenda(Vendas *vendas, int qntdVendas, Velas *velas, int qntdVelas){
     printf("Digite a nova data (dd/mm/aaaa): ");
     lerDataValida(novaData);
 
-    strcpy(vendas[posVenda].Data, novaData);
+    meuStrcpy(vendas[posVenda].Data, novaData);
     vendas[posVenda].QntdVendida = qntd;
     vendas[posVenda].ValorT = velas[posVela].Preco * qntd;
 
@@ -1098,7 +1191,7 @@ void consultarVenda(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qntdPes
 
     printf("Digite o ID da venda: ");
     while(1){
-        scanf("%d", &id);
+        id = lerInt();
         if(id>=0){
             break;
         }else{
@@ -1126,7 +1219,7 @@ void removerVenda(Vendas **ptrVendas, int *qntdVendas, int *capVendas){
 
     printf("Digite o ID da venda a remover: ");
     while(1){
-        scanf("%d", &id);
+        id = lerInt();
         if(id>=0){
             break;
         }else{
@@ -1168,7 +1261,7 @@ void consultarVendasPorData(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int
     printf("Digite a data (dd/mm/aaaa): ");
     lerDataValida(data);
     for(int i = 0; i < qntdVendas; i++){
-        if(strcmp(vendas[i].Data, data) == 0){
+        if(meuStrcmp(vendas[i].Data, data) == 0){
             mostrarVenda(vendas[i], pessoas, qntdPessoas, velas, qntdVelas);
             achou = 1;
         }
@@ -1191,12 +1284,12 @@ void consultarVendasPorCPF(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int 
     printf("Digite o CPF do cliente sem tracos '-' e pontos '.' (ex: 12345678900): ");
     while(1){
         scanf(" %14s", cpf);
-        if(strlen(cpf)!=11){
+        if(meuStrlen(cpf)!=11){
             printf("CPF invalido!\nDigite novamente: ");
         }else break;
     }
     for(int i = 0; i < qntdVendas; i++){
-        if(strcmp(vendas[i].CPFC, cpf) == 0){
+        if(meuStrcmp(vendas[i].CPFC, cpf) == 0){
             mostrarVenda(vendas[i], pessoas, qntdPessoas, velas, qntdVelas);
             achou = 1;
         }
@@ -1217,7 +1310,7 @@ void consultarVendasPorVela(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int
 
     printf("Digite o ID da vela: ");
     while(1){
-        scanf("%d", &id);
+        id = lerInt();
         if(id>=0){
             break;
         }else{
@@ -1295,7 +1388,7 @@ void relatorioPorCliente(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qn
     printf("Digite o CPF do cliente sem tracos '-' e pontos '.' (ex: 12345678900): ");
     while(1){
         scanf(" %14s", cpf);
-        if(strlen(cpf)!=11){
+        if(meuStrlen(cpf)!=11){
             printf("CPF invalido!\nDigite novamente: ");
         }else break;
     }
@@ -1321,7 +1414,7 @@ void relatorioPorCliente(Vendas *vendas, int qntdVendas, Pessoa *pessoas, int qn
     fprintf(arq, "Telefone ..............: %s\n", pessoas[pos].Tel);
 
     for(int i = 0; i < qntdVendas; i++){
-        if(strcmp(vendas[i].CPFC, cpf) == 0){
+        if(meuStrcmp(vendas[i].CPFC, cpf) == 0){
             gravarVendaRelatorio(arq, vendas[i], pessoas, qntdPessoas, velas, qntdVelas);
             total += vendas[i].ValorT;
             achou++;
